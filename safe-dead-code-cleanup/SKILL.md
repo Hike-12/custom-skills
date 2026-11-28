@@ -15,6 +15,12 @@ Use the repo's configured Knip command. If none exists, run `npx knip` from the 
 
 Use the scan to find candidate files, exports, exported types, and dependencies. Check unused local imports with the repo's linter or type checker, and trace `package.json` script callers directly. Treat every result as a candidate that needs evidence. [Knip issue types](https://knip.dev/reference/issue-types).
 
+### Review the scan's coverage
+
+- Check that Knip sees each relevant workspace and its entry points. Look for unresolved imports and missing framework or test configuration before interpreting a block of unused files.
+- Examine clusters together. If many files are flagged under one route, worker, or plugin, first trace how that root is discovered. One missing entry point can make its whole subtree look dead.
+- Keep the scan configuration aligned with the real project. Add an entry or plugin setting when the build uses it. Avoid exclusions whose only purpose is to silence findings.
+
 ## 3. Confirm each removal
 
 Search for the file, symbol, script, or package name and trace how the runtime and build resolve it. Check all affected workspaces, build and deployment configuration, CI jobs, hooks, documentation that serves as an operational entry point, tests and fixtures, and public package exports. Check for side effects before removing an import. Keep items whose usage is unresolved.
@@ -28,6 +34,18 @@ Protect these paths explicitly:
 - Package binaries invoked from scripts, peer dependencies used by integrations, and exported APIs with external consumers.
 
 Remove only confirmed items. Use the repo's package manager to uninstall dependencies from the workspace that owns them and update the lockfile. Keep diffs scoped to cleanup and preserve existing user changes. Avoid bulk autofix when a finding still needs a runtime check.
+
+### Decide from the evidence
+
+| Finding | Evidence to check before removing it |
+| --- | --- |
+| Folder has zero static imports | Trace the router, bundler glob, or deployment entry. An active convention can make the folder reachable. |
+| Export has zero workspace callers | Check re-exports and package export maps. A public API can have consumers outside the checkout. |
+| Dependency has no source import | Check CLI binaries, config-driven plugins, peer usage, build steps, and workflows in each workspace. |
+| Script has no caller in package scripts | Check CI, hooks, Dockerfiles, and operational docs. A script can be an entry point for a human or an external job. |
+| Image has no module import | Search the public filename and paths in CSS, markup, content, and templates. |
+
+Work in small related batches. Keep enough evidence to explain why each batch was safe and to isolate any regression in verification.
 
 ## 4. Verify in order
 
