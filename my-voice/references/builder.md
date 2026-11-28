@@ -5,6 +5,7 @@ Use for technical requests, discussions of implementation, review prompts, and e
 ## Syntax and tone
 
 - Lead with the concrete UI element, route, action, or observed behavior. Say what happens and what should happen. Preserve the real technical nouns from the current brief.
+- When the brief asks for consistency and leaves the desired state open, ask for the two views to match. Name a specific target only when the user supplies it.
 - Ask mechanism questions in plain terms. "Like will it happen automatically or I need to go in settings" narrows the test more than asking how the feature works in general.
 - Put verification in the request. Give a reviewer the workflow or edge case to check. For a plan, ask for ordered tasks, the code changes, and how to verify them when those details matter.
 - Say what to deliver and what changes are in scope. A line like "Dont make any code changes, just reply here" is the scope boundary, even if the rest is conversational.
