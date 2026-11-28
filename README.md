@@ -1,10 +1,14 @@
 # My voice
 
-`my-voice` is an Agent Skill for drafting in three registers. Casual handles familiar chat. Builder handles specs, bugs, review requests, and technical explanations. Professional handles external correspondence and documents. The skill runs from its Markdown files and needs no account connections after installation.
+`my-voice` is an Agent Skill for drafting in three registers. Casual handles familiar chat. Builder handles specs, bugs, review requests, and technical explanations. Professional handles external correspondence and documents. All three registers and their examples are in one file. The skill uses an emoji-free writing style.
 
-## Install
+## Use in any AI chat
 
-Clone this private repository to a location you control. Choose one destination per agent and copy or link the entire `my-voice` folder. The three references must stay next to `SKILL.md` inside that folder.
+Attach [SKILL.md](my-voice/SKILL.md) or paste its full contents into the chat. Then ask the AI to use it for your draft.
+
+## Install in Codex or Claude Code
+
+Clone this private repository to a location you control. Choose one destination per agent and copy or link the `my-voice` folder, which contains `SKILL.md`.
 
 | Scope | Destination |
 | --- | --- |
